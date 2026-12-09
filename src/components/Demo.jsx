@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { addOrder } from '../orders.js'
 import { ALIAS, BRAND, EVENTS, PRICE, getPhotos, money } from '../data.js'
 import Logo from './Logo.jsx'
 import { PhotoCard, Watermarked } from './Photo.jsx'
@@ -91,7 +93,10 @@ export default function Demo({ design }) {
             copied={copied}
             setCopied={setCopied}
             onBack={() => go('cart')}
-            onSend={() => go('done')}
+            onSend={() => {
+              addOrder({ name: form.nombre, email: form.email, whatsapp: form.whatsapp, eventId, photoIds: selected, fileName: file?.name })
+              go('done')
+            }}
           />
         )}
         {step === 'done' && <Done onReset={reset} />}
@@ -107,7 +112,10 @@ export default function Demo({ design }) {
           onMove={setLight}
         />
       )}
-      <footer className="foot">Demo visual · Todo es simulado</footer>
+      <footer className="foot">
+        Demo visual · Todo es simulado
+        <Link to={`/${design.slug}/panel`}>Panel de Lola</Link>
+      </footer>
     </div>
   )
 }

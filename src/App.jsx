@@ -2,6 +2,7 @@ import { Link, Navigate, Route, Routes, useParams } from 'react-router-dom'
 import { DESIGNS } from './data.js'
 import Logo from './components/Logo.jsx'
 import Demo from './components/Demo.jsx'
+import Panel from './components/Panel.jsx'
 
 function Chooser() {
   return (
@@ -47,10 +48,18 @@ function DemoRoute() {
   )
 }
 
+function PanelRoute() {
+  const { slug } = useParams()
+  const design = DESIGNS.find((d) => d.slug === slug)
+  if (!design) return <Navigate to="/" replace />
+  return <Panel key={design.id} design={design} />
+}
+
 export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Chooser />} />
+      <Route path="/:slug/panel" element={<PanelRoute />} />
       <Route path="/:slug" element={<DemoRoute />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

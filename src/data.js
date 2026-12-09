@@ -81,3 +81,9 @@ const one = (x, y) =>
 const tile = `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="260"><g opacity=".85">${one(10, 232)}${one(205, 120)}</g></svg>`
 export const WATERMARK_URL = `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(tile)}")`
 
+
+// ---------- Comprobante de ejemplo (genérico, sin datos bancarios) ----------
+export function receiptUrl(total) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="480" viewBox="0 0 360 480" font-family="Arial,Helvetica,sans-serif"><rect width="360" height="480" fill="#f4f6f8"/><rect x="20" y="20" width="320" height="440" rx="14" fill="#fff" stroke="#d5dae0"/><circle cx="180" cy="76" r="26" fill="#2e9e5b"/><path d="M167 76l10 10 18-20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="180" y="132" text-anchor="middle" font-size="20" font-weight="700" fill="#222">Transferencia realizada</text><text x="180" y="158" text-anchor="middle" font-size="12" fill="#888">COMPROBANTE DE EJEMPLO</text><text x="180" y="214" text-anchor="middle" font-size="34" font-weight="700" fill="#222">${money(total)}</text><line x1="40" y1="250" x2="320" y2="250" stroke="#e5e8ec"/><text x="40" y="282" font-size="13" fill="#888">Para</text><text x="320" y="282" text-anchor="end" font-size="13" fill="#222">lola.fotos.demo</text><text x="40" y="316" font-size="13" fill="#888">Concepto</text><text x="320" y="316" text-anchor="end" font-size="13" fill="#222">Fotos de evento</text><text x="40" y="350" font-size="13" fill="#888">Operación</text><text x="320" y="350" text-anchor="end" font-size="13" fill="#222">N.º 000000 (demo)</text><rect x="40" y="390" width="280" height="40" rx="8" fill="#eef1f4"/><text x="180" y="415" text-anchor="middle" font-size="12" fill="#999">Imagen genérica · sin datos reales</text></svg>`
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)
+}
